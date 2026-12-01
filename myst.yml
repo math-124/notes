@@ -75,10 +75,10 @@ project:
         - file: ch08/08-02.ipynb
         - file: ch08/08-03.ipynb
         - file: ch08/08-04.ipynb
-    - title: "Chapter 9: Eigenvalues and eigenvectors"
-      children:
-        - title: "9.1: Eigenvalues and eigenvectors"
-          file: ch09/09-01.ipynb
+    # - title: "Chapter 9: Eigenvalues and eigenvectors"
+    #   children:
+    #     - title: "9.1: Eigenvalues and eigenvectors"
+    #       file: ch09/09-01.ipynb
     #     - title: "9.2: Diagonal matrices and diagonalization"
     #       file: ch09/09-02.ipynb
     #     - title: "9.3: Symmetric matrices and the spectral theorem"
