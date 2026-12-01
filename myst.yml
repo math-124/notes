@@ -68,7 +68,6 @@ project:
         - file: ch07/07-01.ipynb
         - file: ch07/07-02.ipynb
         - file: ch07/07-03.ipynb
-          hidden: true
     - title: "Chapter 8: Determinants"
       children:
         - file: ch08/08-01.ipynb

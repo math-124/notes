@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Polynomial regression</title>
+<style>
+:root{color-scheme:light;color:#24354a}:root.dark{color-scheme:dark;color:#f1ece3}
+*{box-sizing:border-box}body{margin:0;padding:8px;font:17px Palatino,'Palatino Linotype',Georgia,serif}
+label{display:flex;align-items:center;gap:.65rem}input{width:min(42vw,220px)}
+#curve{height:290px;width:100%;min-width:0;overflow:hidden}
+#summary{margin:.4em 0;text-align:center;line-height:1.4;font-variant-numeric:tabular-nums}
+#equation{display:block;overflow-wrap:anywhere}
+details{margin:.55em 0}summary{cursor:pointer}
+.scroll{max-width:100%;overflow:auto;max-height:210px;margin-top:.3em}
+table{border-collapse:separate;border-spacing:0;margin:0 auto;width:max-content;font-size:16px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:1px 7px}th{font-weight:normal;border-bottom:1px solid currentColor}
+tbody td:first-child{border-left:2px solid}tbody td:last-child{border-right:2px solid}
+@media(max-width:560px){#curve{height:230px}th,td{padding-inline:4px}}
+</style>
+<label>Degree <i>d</i><input id="degree" type="range" min="0" step="1" value="1"><output id="value" for="degree">1</output></label>
+<div id="curve" role="img" aria-label="Café orders, the best-fitting polynomial, and vertical errors"></div>
+<p id="summary" aria-live="polite"><span id="equation"></span><span id="sse"></span></p>
+<details open><summary id="shape">Design matrix</summary>
+<div class="scroll" tabindex="0" aria-label="Scroll to see all design matrix entries"><table id="matrix" aria-label="Design matrix"></table></div></details>
+<script>/*PLOTLY_BUNDLE*/</script>
+<script>
+const example=/*FIT_DATA*/;
+const degree=document.getElementById('degree');
+const matrix=document.getElementById('matrix');
+const host=document.documentElement;
+degree.max=example.fits.length-1;
+let theme=host;
+try{theme=parent.document.documentElement}catch{}
+const systemDark=matchMedia('(prefers-color-scheme: dark)');
+function draw(){
+  const d=Number(degree.value),fit=example.fits[d],t=example.hours,b=example.orders;
+  const dark=theme===host?systemDark.matches:theme.classList.contains('dark')||theme.dataset.theme==='dark';
+  host.classList.toggle('dark',dark);
+  document.getElementById('value').value=d;
+  document.getElementById('shape').textContent='Design matrix · '+t.length+' × '+(d+1);
+  matrix.replaceChildren();
+  const headings=matrix.createTHead().insertRow();
+  for(const name of example.columns.slice(0,d+1)){
+    const th=document.createElement('th');th.scope='col';th.textContent=name;headings.appendChild(th);
+  }
+  const body=matrix.createTBody();
+  for(const values of fit.matrix){
+    const row=body.insertRow();
+    for(const entry of values)row.insertCell().textContent=entry;
+  }
+  document.getElementById('equation').textContent=fit.equation;
+  document.getElementById('sse').textContent='Sum of squared errors: '+fit.sse.toFixed(2);
+  const axis={gridcolor:dark?'#514a42':'#e5e8ed',fixedrange:true};
+  Plotly.react('curve',[
+    {x:example.grid,y:fit.curve,mode:'lines',line:{color:'#3d81f6',width:3},name:'Model'},
+    {x:t.flatMap(x=>[x,x,null]),y:b.flatMap((y,i)=>[fit.predicted[i],y,null]),mode:'lines',line:{color:dark?'#c4b5fd':'#7157a8',width:2,dash:'dash'},name:'Vertical errors'},
+    {x:t,y:b,mode:'markers',marker:{color:'orange',size:9},name:'Orders'}
+  ],{margin:{l:46,r:10,t:12,b:46},font:{family:'Palatino, Georgia, serif',color:dark?'#f1ece3':'#24354a'},
+     paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',showlegend:false,
+     xaxis:{...axis,title:'Hours from noon, t',range:[-5.3,6.3],dtick:1},
+     yaxis:{...axis,title:'Orders',range:[0,65],dtick:10}},
+     {responsive:true,displayModeBar:false});
+}
+degree.addEventListener('input',draw);
+if(theme!==host)new MutationObserver(draw).observe(theme,{attributes:true,attributeFilter:['class','data-theme']});
+systemDark.addEventListener('change',draw);
+draw();
+</script></html>
