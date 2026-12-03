@@ -86,7 +86,7 @@ project:
 
 
 site:
-  template: book-theme
+  template: https://github.com/jupyter-book/myst-theme/releases/download/myst-to-react%402.0.0/book-theme.zip
   actions:
     - title: "🧮 Course Website"
       url: https://math124.org

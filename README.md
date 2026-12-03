@@ -18,7 +18,7 @@ This folder contains a minimal Jupyter Book example. There's no need to follow t
 3. Start a local copy of the book site in your browser.
 
    ```bash
-   jupyter book start
+   myst start
    ```
 
 4. Open the files in `01_vectors`, `02_linear_maps`, etc. in either VS Code or in Jupyter Notebooks directly and edit them. If you're just viewing this on github.com, you can see what they look like on the web. If you don't have VS Code installed, install it from [here](https://code.visualstudio.com/).
